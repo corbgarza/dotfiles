@@ -6,9 +6,18 @@ zoxide init fish | source
 set -gx EDITOR $(which nvim)
 set -gx VISUAL $(which nvim)
 set -U fish_greeting ""
+# Added by Antigravity CLI installer
+set -gx PATH "/home/corbgarza/.local/bin" $PATH
 #set -gx PATH $PATH:$HOME/.local/bin:$HOME/.config/fish
-set -gx SSH_AUTH_SOCK "$PREFIX/var/run/ssh-agent.socket"
-eval $(ssh-agent -c) > /dev/null
+
+if set -q SSH_AUTH_SOCK
+		set -e SSH_AUTH_SOCK
+else
+    eval (ssh-agent -c) > /dev/null
+    set -Ux SSH_AUTH_SOCK $SSH_AUTH_SOCK
+    set -Ux SSH_AGENT_PID $SSH_AGENT_PID
+		ssh-add ~/.ssh/github > /dev/null
+end
 
 alias cfish="nvim ~/.config/fish/config.fish"
 alias chypr="nvim ~/.config/hypr/hyprland.conf"
@@ -27,5 +36,3 @@ alias sfish="source ~/.config/fish/config.fish"
 alias treee="tree -a -C -I '.git'"
 
 
-# Added by Antigravity CLI installer
-set -gx PATH "/home/corbgarza/.local/bin" $PATH
