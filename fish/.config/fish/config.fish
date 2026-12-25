@@ -8,10 +8,9 @@ set -gx VISUAL $(which nvim)
 set -U fish_greeting ""
 # Added by Antigravity CLI installer
 set -gx PATH "/home/corbgarza/.local/bin" $PATH
-#set -gx PATH $PATH:$HOME/.local/bin:$HOME/.config/fish
 
 if set -q SSH_AUTH_SOCK
-		set -e SSH_AUTH_SOCK
+		set -e SSH_AUTH_SOCK > /dev/null
 else
     eval (ssh-agent -c) > /dev/null
     set -Ux SSH_AUTH_SOCK $SSH_AUTH_SOCK
@@ -19,20 +18,8 @@ else
 		ssh-add ~/.ssh/github > /dev/null
 end
 
-alias cfish="nvim ~/.config/fish/config.fish"
-alias chypr="nvim ~/.config/hypr/hyprland.conf"
-alias cnvim="nvim ~/.config/nvim/init.lua"
-alias cytdlp="nvim ~/.config/yt-dlp/urls"
-alias czsh="nvim ~/.zshrc"
-alias dockerclean="docker system prune --all --volumes"
-alias dockerup="docker compose up -d"
-alias dockerdown="docker compose down"
-alias dockup="docker compose up -d"
-alias dockdown="docker compose down"
+alias nvimconfig="nvim ~/.config"
 alias fzfl="sudo fzf -e -i -m --wrap --preview='bat {}' "
 alias fzft="fzf -e -i -m --wrap --preview='bat {}'"
-alias gacp="git add -A && git commit && git push"
-alias sfish="source ~/.config/fish/config.fish"
+alias gacp="git add -A && git commit -m 'auto commit' && git push"
 alias treee="tree -a -C -I '.git'"
-
-
