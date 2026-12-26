@@ -212,7 +212,7 @@ hl.device({
 -- Launchers and system actions
 hl.bind(mainMod .. " + Space",     hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + Return",    hl.dsp.exec_cmd("kitty"))
-hl.bind(mainMod .. " + B",         hl.dsp.exec_cmd("/usr/sbin/librewolf"))
+hl.bind(mainMod .. " + B",         hl.dsp.exec_cmd("/usr/sbin/brave"))
 hl.bind(mainMod .. " + E",         hl.dsp.exec_cmd("gnome-characters"))
 hl.bind(mainMod .. " + F",         hl.dsp.exec_cmd("pkill waybar || waybar &"))
 hl.bind(mainMod .. " + M",         hl.dsp.exec_cmd("/usr/bin/moonlight"))
