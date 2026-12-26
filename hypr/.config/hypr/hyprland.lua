@@ -37,6 +37,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("waybar -c ~/.config/waybar/config.jsonc &")
     hl.exec_cmd("kitty")
     hl.exec_cmd("hyprpolkitagent")
+		hl.exec_cmd("hyprsunset &")
 end)
 
 
@@ -218,6 +219,7 @@ hl.bind(mainMod .. " + F",         hl.dsp.exec_cmd("pkill waybar || waybar &"))
 hl.bind(mainMod .. " + M",         hl.dsp.exec_cmd("/usr/bin/moonlight"))
 hl.bind(mainMod .. " + P",         hl.dsp.exec_cmd("/usr/sbin/swaylock"))
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("poweroff"))
+hl.bind(mainMod .. " + O",				 hl.dsp.exec_cmd("hyprsunset &"))
 
 -- Window actions
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())

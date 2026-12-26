@@ -10,12 +10,12 @@ set -U fish_greeting ""
 set -gx PATH "/home/corbgarza/.local/bin" $PATH
 
 if set -q SSH_AUTH_SOCK
-		set -e SSH_AUTH_SOCK > /dev/null
+		set -e SSH_AUTH_SOCK &> /dev/null
 else
-    eval (ssh-agent -c) > /dev/null
+    eval (ssh-agent -c) &> /dev/null
     set -Ux SSH_AUTH_SOCK $SSH_AUTH_SOCK
     set -Ux SSH_AGENT_PID $SSH_AGENT_PID
-		ssh-add ~/.ssh/github > /dev/null
+		ssh-add ~/.ssh/github &> /dev/null
 end
 
 alias nvimconfig="nvim ~/.config"
